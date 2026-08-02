@@ -222,7 +222,7 @@ if [[ "$(uname)" == "Darwin" ]]; then
 
     # Add cargo bin as path
     export PATH="$HOME/.cargo/bin:$PATH"
-else
+elif [[ -z $ANDROID_DATA ]]; then
     source /usr/share/zsh/plugins/fzf-tab-source/fzf-tab.plugin.zsh
     source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
     source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
