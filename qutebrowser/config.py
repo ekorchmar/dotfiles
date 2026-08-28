@@ -232,9 +232,8 @@ c.content.register_protocol_handler = False
 
 
 EDIT_CMD_PREPEND = [
-    "wezterm",
-    "start",
-    "--",
+    "alacritty",
+    "-e",
 ]
 
 
@@ -249,8 +248,6 @@ c.editor.command = EDIT_CMD_PREPEND + [
 
 PICK_CMD_PREPEND = [
     "alacritty",
-    # "msg",
-    # "create-window",
     "-e",
 ]
 
