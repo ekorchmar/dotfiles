@@ -41,7 +41,8 @@ Custom style, OS-specific settings and Nvim splits integration.
 
 ## firefox
 
-Custom CSS to remove as much clutter from the UI as possible. Relies on tree style tabs extension.
+~~Custom CSS to remove as much clutter from the UI as possible. Relies on tree style tabs extension.~~
+Firefox now has native vertical tabs, config emptied.
 
 ## starship
 
