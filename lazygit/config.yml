@@ -39,8 +39,9 @@ keybinding:
 git:
   overrideGpg: true
   # Difftastic as external diff tool
-  pagers:
-    - externalDiffCommand: difft --color=always
+  diffRenderers:
+    - command: difft --color=always
+      type: extDiff
 # Smoother UX
 notARepository: quit
 disableStartupPopups: true
