@@ -7,6 +7,8 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "reduce_motion": "on",
+  "agent_ui_font_family": "JetBrainsMono Nerd Font",
   "$schema": "zed://schemas/settings",
   "auto_signature_help": true,
   "bottom_dock_layout": "full",
@@ -39,7 +41,11 @@
   "git_panel": {
     "button": false,
   },
-  "icon_theme": "Catppuccin Mocha",
+  "icon_theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha",
+  },
   "indent_guides": {
     "background_coloring": "disabled",
     "coloring": "indent_aware",
@@ -59,6 +65,7 @@
     "enabled": false,
   },
   "project_panel": {
+    "dock": "left",
     "auto_open": {
       "on_paste": false,
     },
@@ -114,7 +121,7 @@
     "show_user_picture": false,
   },
   "ui_font_fallbacks": ["JetBrains Mono"],
-  "ui_font_family": "JetBrains Mono",
+  "ui_font_family": "JetBrainsMono Nerd Font",
   "ui_font_size": 18.0,
   "use_smartcase_search": true,
   "use_system_path_prompts": false,
