@@ -341,7 +341,7 @@ c.tabs.audio.muted = "󰝟 "
 c.tabs.indicator.width = 2
 c.tabs.indicator.padding = {
     "top": 3,
-    "bottom": 5,
+    "bottom": 3,
     "right": 6,
     "left": 0,
 }
