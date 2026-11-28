@@ -54,33 +54,33 @@ else:
     with urlopen("https://duckduckgo.com/bang.js") as bangs_json:
         bangs_data_raw = json.load(bangs_json)
 
-        # This is an array, but we want a map
-        bangs = {
-            "!" + entry["t"]: entry["u"]
-            # Substitute DuckDuckGo template
-            .replace("{{{s}}}", "%%QUTE_QUERY%%")
-            # Escape brackets (https://www.ietf.org/rfc/rfc2396.txt)
-            .replace("{", "%7B")
-            .replace("}", "%7D")
-            # Insert qutebrowsers template
-            .replace("%%QUTE_QUERY%%", "{0}")
-            for entry in bangs_data_raw
-            if (
-                # Only use latin
-                all(char.isascii() for char in entry["t"])
-                and
-                # Malformed queries with unbalanced parentheses
-                entry["u"].count("}") == entry["u"].count("{")
-            )
-        }
+    # This is an array, but we want a map
+    bangs = {
+        "!" + entry["t"]: entry["u"]
+        # Substitute DuckDuckGo template
+        .replace("{{{s}}}", "%%QUTE_QUERY%%")
+        # Escape brackets (https://www.ietf.org/rfc/rfc2396.txt)
+        .replace("{", "%7B")
+        .replace("}", "%7D")
+        # Insert qutebrowsers template
+        .replace("%%QUTE_QUERY%%", "{0}")
+        for entry in bangs_data_raw
+        if (
+            # Only use latin
+            all(char.isascii() for char in entry["t"])
+            and
+            # Malformed queries with unbalanced parentheses
+            entry["u"].count("}") == entry["u"].count("{")
+        )
+    }
 
-        # Append query template where it is missing
-        for bang, url in bangs.items():
-            if "{0}" not in url:
-                bangs[bang] = url + "{0}"
+    # Append query template where it is missing
+    for bang, url in bangs.items():
+        if "{0}" not in url:
+            bangs[bang] = url + "{0}"
 
-        with open(bangs_path, "w") as f:
-            json.dump(bangs, f, indent=4)
+    with open(bangs_path, "w") as f:
+        json.dump(bangs, f, indent=4)
 
 c.url.searchengines |= bangs
 
@@ -110,7 +110,7 @@ panel_color = make_qcolor(
 )
 
 # Remove white flashbang on new tab
-# FIXME: can not sent any transparent color except for "transparent" literal
+# FIXME: can not set any transparent color except for "transparent" literal
 # config.set("colors.webpage.bg", panel_color)
 config.set("colors.webpage.bg", config.get("colors.tabs.bar.bg"))
 
@@ -187,9 +187,6 @@ c.completion.open_categories = [
 
 ## Automatically start playing `<video>` elements.
 c.content.autoplay = False
-
-## Closing last tabs leaves a blank page
-c.tabs.last_close = "blank"
 
 ## List of URLs to ABP-style adblocking rulesets
 c.content.blocking.adblock.lists = [
@@ -338,10 +335,13 @@ c.tabs.title.elide = "middle"
 c.tabs.title.format = "{audio}{current_title}{perc}"
 c.tabs.title.format_pinned = "{audio}"
 
+c.tabs.audio.playing = " "
+c.tabs.audio.muted = "󰝟 "
+
 c.tabs.indicator.width = 2
 c.tabs.indicator.padding = {
     "top": 3,
-    "bottom": 3,
+    "bottom": 5,
     "right": 6,
     "left": 0,
 }
@@ -352,8 +352,10 @@ c.tabs.padding = {
     "left": 5,
 }
 
-c.url.default_page = "slug:8080"
-c.url.start_pages = ["slug:8080"]
+## Default page
+c.tabs.last_close = "startpage"
+c.url.default_page = "slug.local:8080"
+c.url.start_pages = ["slug.local:8080"]
 
 ## URL segments where `:navigate increment/decrement` will search for a
 ## number.
