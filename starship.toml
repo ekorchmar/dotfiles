@@ -27,7 +27,7 @@ $cpp\
 $julia\
 $cmake\
 $typst\
-[](bg:crust fg:prev_bg)\
+[](bg:crust fg:base)\
 $battery$time\
 $line_break$character"""
 
@@ -102,7 +102,6 @@ symbol = "󱂬"
 style = "bg:prev_bg fg:prev_fg"
 format = '[$symbol $number]($style)'
 
-
 # Directory
 [directory]
 truncate_to_repo = false
@@ -151,7 +150,7 @@ format = '[($all_status$ahead_behind )]($style)'
 symbol = ""
 style = "bg:prev_bg fg:lavender"
 format = '[ $symbol ($version) ]($style)'
- 
+
 [conda]
 symbol = "󱔎"
 style = "bg:prev_bg fg:lavender"
