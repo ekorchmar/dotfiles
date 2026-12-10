@@ -219,7 +219,7 @@ setopt CHASE_LINKS
 if [[ "$(uname)" == "Darwin" ]]; then
     source /opt/local/share/nvm/init-nvm.sh
     source /opt/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
+    source /opt/local/share/fzf/shell/key-bindings.zsh
     # Add cargo bin as path
     export PATH="$HOME/.cargo/bin:$PATH"
 elif [[ -z $ANDROID_DATA ]]; then
