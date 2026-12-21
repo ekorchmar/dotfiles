@@ -1,27 +1,27 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:git"
-rev = "190f2db"
+rev = "67cefda"
 hash = "347cc6b190eb0c2fd60513cc7ae37412"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:jump-to-char"
-rev = "190f2db"
-hash = "7a4b4237223aaa94e589d1c01a23542a"
+rev = "67cefda"
+hash = "7a56c8db733207efcf64d1fe6061c33b"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-filter"
-rev = "190f2db"
+rev = "67cefda"
 hash = "d6f7351ea25a43c9b5f4315fa1e23935"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:mime-ext"
-rev = "190f2db"
-hash = "b9b3ba0d1e0067fa0b729db184b85fdd"
+rev = "67cefda"
+hash = "606a2b2f306ad947de3fc805ad9ecee3"
 
 [[plugin.deps]]
 use = "alberti42/faster-piper"
-rev = "bb90261"
-hash = "12b5e342d54db42b5b023faa1a11f28e"
+rev = "64adcc2"
+hash = "bc0b3f5c3cfbb7553f760e9c5d7534f6"
 
 [flavor]
 deps = []
