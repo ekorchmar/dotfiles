@@ -76,6 +76,16 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/block-symlink-edit.sh",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "PostToolUse": [
