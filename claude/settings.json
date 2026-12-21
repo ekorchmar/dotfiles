@@ -1,0 +1,218 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8787/w/claude",
+    "_CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL": "1",
+    "ENABLE_TOOL_SEARCH": "true"
+  },
+  "model": "sonnet",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.claude/hooks/caveman-activate.js",
+            "timeout": 5,
+            "statusMessage": "Loading caveman mode..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.claude/hooks/caveman-mode-tracker.js",
+            "timeout": 5,
+            "statusMessage": "Tracking caveman mode..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.caveman/cli/bin/caveman shrink-hook",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.local/share/caveman-blocks/bin/caveman-blocks hook --harness claude",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "workflowKeywordTriggerEnabled": false,
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/hooks/caveman-statusline.sh"
+  },
+  "enabledPlugins": {
+    "caveman@caveman": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
+    }
+  },
+  "syntaxHighlightingDisabled": false,
+  "maxProseWidth": 120,
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
+  "theme": "custom:catppuccin-mocha",
+  "editorMode": "vim",
+  "preferredNotifChannel": "ghostty",
+  "switchModelsOnFlag": true,
+  "remoteControlAtStartup": false,
+  "inputNeededNotifEnabled": false,
+  "agentPushNotifEnabled": false
+}

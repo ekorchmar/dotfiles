@@ -23,6 +23,7 @@ A place for me to store configs for the software I use. Configs are not recommen
 17. [zed](#zed)
 18. [Alacritty](#alacritty)
 19. [KRunner](#krunner)
+20. [Claude Code](#claude-code)
 
 ## lvim
 
@@ -106,3 +107,7 @@ TODO: Add light theme switch
 ## KRunner
 
 Enables only a subset of plugins, places input in the middle of the screen and sets very large font.
+
+## Claude Code
+
+Global `CLAUDE.md` (git policy), `settings.json`, vim-style `keybindings.json` and Catppuccin Mocha theme. Hooks and plugins (caveman) are installed by their own tooling and not tracked; Depends on caveman plugin.
