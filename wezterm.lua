@@ -53,7 +53,7 @@ local function set_ui()
             "JetBrainsMono Nerd Font",
             "JetBrains Mono",
         })
-        config.kde_window_background_blur = true
+        config.wayland_window_background_blur = true
         config.tab_bar_at_bottom = true
     end
 
@@ -435,6 +435,50 @@ local function set_controls()
             key = tostring(i),
             mods = "ALT",
             action = act.ActivateTab(i - 1),
+        })
+    end
+
+    -- Alt + Shift + HJKL to move the current pane next to its neighbor on that
+    -- side, or next to any other pane if there is no neighbor.
+    -- Lua cannot re-split an existing pane, so this shells out to the CLI.
+
+    --NOTE: Do not add --top-level: with --move-pane-id it corrupts pane sizes.
+    local moves = {
+        { "H", "Left", "--left" },
+        { "J", "Down", "--bottom" },
+        { "K", "Up", "--top" },
+        { "L", "Right", "--right" },
+    }
+    for _, move in ipairs(moves) do
+        local key, direction, side = table.unpack(move)
+        table.insert(config.keys, {
+            key = key,
+            mods = "ALT|SHIFT",
+            action = wezterm.action_callback(function(_, pane)
+                local tab = pane:tab()
+                local target = tab:get_pane_direction(direction)
+                if not target then
+                    for _, other in ipairs(tab:panes()) do
+                        if other:pane_id() ~= pane:pane_id() then
+                            target = other
+                            break
+                        end
+                    end
+                end
+                if not target then
+                    return -- only one pane in the tab
+                end
+                wezterm.background_child_process({
+                    wezterm.executable_dir .. "/wezterm",
+                    "cli",
+                    "split-pane",
+                    side,
+                    "--pane-id",
+                    tostring(target:pane_id()),
+                    "--move-pane-id",
+                    tostring(pane:pane_id()),
+                })
+            end),
         })
     end
 
