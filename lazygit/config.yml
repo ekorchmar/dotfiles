@@ -29,6 +29,9 @@ update:
 os:
   editPreset: "nvim"
   editInTerminal: true
+  # In WezTerm, edit in a split beside lazygit
+  edit: 'if [ -n "$WEZTERM_PANE" ]; then wezterm cli split-pane --right --cwd "$PWD" -- nvim -- {{filename}} >/dev/null; else nvim -- {{filename}}; fi'
+  editAtLine: 'if [ -n "$WEZTERM_PANE" ]; then wezterm cli split-pane --right --cwd "$PWD" -- nvim +{{line}} -- {{filename}} >/dev/null; else nvim +{{line}} -- {{filename}}; fi'
   # Edit directories with yazi
   openDirInEditor: "yazi {{dir}}"
 # Ö and Ä for tabs (more accessible on German keyboards)
@@ -36,6 +39,7 @@ keybinding:
   universal:
     nextTab: "ä"
     prevTab: "ö"
+promptToReturnFromSubprocess: false
 git:
   overrideGpg: true
   # Difftastic as external diff tool
