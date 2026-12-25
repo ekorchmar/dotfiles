@@ -39,6 +39,14 @@ return {
       },
     },
   },
+  -- Nvim 0.13 changed the shape of `vim.opt.diffopt:get()`, so gitsigns 2.1.0
+  -- derives `internal = false` and runs `git diff`, which difftastic breaks
+  {
+    "lewis6991/gitsigns.nvim",
+    opts = {
+      diff_opts = { internal = true, algorithm = "histogram", indent_heuristic = true, linematch = 60 },
+    },
+  },
   -- GitHub Copilot (if allowed)
   {
     "github/copilot.vim",

@@ -3,6 +3,19 @@
 -- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
 --       as this provides autocomplete and documentation while editing
 
+-- AstroNvim opens lazygit in a float, use a full tab instead
+local function lazygit()
+  local astro = require "astrocore"
+  local worktree = astro.file_worktree()
+  local flags = worktree
+      and (" --work-tree=%s --git-dir=%s"):format(
+        vim.fn.shellescape(worktree.toplevel),
+        vim.fn.shellescape(worktree.gitdir)
+      )
+    or ""
+  astro.toggle_term_cmd { cmd = "lazygit " .. flags, direction = "tab" }
+end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
@@ -73,6 +86,8 @@ return {
       -- first key is the mode
       n = {
         -- second key is the lefthand side of the map
+        ["<Leader>gg"] = { lazygit, desc = "ToggleTerm lazygit" },
+        ["<Leader>tl"] = { lazygit, desc = "ToggleTerm lazygit" },
 
         -- navigate buffer tabs
         ["]b"] = {
