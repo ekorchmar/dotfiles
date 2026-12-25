@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "s=$(jq -r 'select(.tool_input.command // \"\" | test(\"wezterm\\\\b[^;&|\\n]*\\\\bcli\\\\b\")) | .session_id'); [ -z \"$s\" ] || [ -e \"${XDG_RUNTIME_DIR:-/tmp}/claude-wezterm-ok-$s\" ] || echo '{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"ask\", \"permissionDecisionReason\": \"wezterm cli can read, type into and close your terminal panes. Yes allows it for the rest of this session.\"}}'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "s=$(jq -r 'select(.tool_input.command // \"\" | test(\"wezterm\\\\b[^;&|\\n]*\\\\bcli\\\\b\")) | .session_id'); [ -z \"$s\" ] || : > \"${XDG_RUNTIME_DIR:-/tmp}/claude-wezterm-ok-$s\""
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "s=$(jq -r 'select(.tool_input.command // \"\" | test(\"wezterm\\\\b[^;&|\\n]*\\\\bcli\\\\b\")) | .session_id'); [ -z \"$s\" ] || : > \"${XDG_RUNTIME_DIR:-/tmp}/claude-wezterm-ok-$s\""
+          }
+        ]
+      }
+    ]
+  }
+}
