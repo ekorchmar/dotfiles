@@ -173,7 +173,9 @@ if [[ -z $ANDROID_DATA ]]; then
 
     # Some env variables for common programs
     export EDITOR=nvim
-    export VISUAL=nvim
+    # In WezTerm, edit in a pane split to the right and wait until it closes
+    [[ -n $WEZTERM_PANE ]] && EDITOR='sh -c '\''p=$(wezterm cli split-pane --right --cwd "$PWD" -- nvim "$@") || exec nvim "$@"; while wezterm cli list --format json | jq -e --argjson p "$p" "any(.[]; .pane_id == \$p)" >/dev/null; do sleep 0.2; done'\'' sh'
+    export VISUAL=$EDITOR
     export BROWSER=qutebrowser
     export TERMINAL=wezterm
     export MANPAGER="sh -c 'col -bx | bat -l man -p'"
