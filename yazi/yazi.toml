@@ -19,3 +19,9 @@ run = 'faster-piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'
 [[plugin.prepend_previewers]]
 url = "*.csv"
 run = 'faster-piper -- bat -p --color=always "$1"'
+
+[opener]
+edit = [
+  { run = '''if [ -n "$WEZTERM_PANE" ]; then wezterm cli split-pane --right --cwd "$PWD" -- nvim %s; else ya emit shell --block '${EDITOR:-vi} %%s'; fi''', desc = "$EDITOR", for = "unix" },
+  { run = '''wezterm cli split-pane --pane-id "%%WEZTERM_PANE%%" --right --cwd "%%CD%%\." -- nvim %s || ya emit shell --block "nvim %%s"''', desc = "nvim", for = "windows" },
+]
