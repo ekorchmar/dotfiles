@@ -174,7 +174,8 @@
   "enabledPlugins": {
     "caveman@caveman": true,
     "pyright-lsp@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "cc-plugin-plan@builtin": false
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -220,7 +221,7 @@
   },
   "theme": "custom:catppuccin-mocha",
   "editorMode": "vim",
-  "preferredNotifChannel": "ghostty",
+  "preferredNotifChannel": "terminal_bell",
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": false,
   "inputNeededNotifEnabled": false,
