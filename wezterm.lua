@@ -197,6 +197,80 @@ local function apply_tabline()
     }
 end
 
+-- Pick a Claude Code background session and attach to it in a new tab
+local function pick_claude_agent(window, pane)
+    local ok, stdout, stderr =
+        wezterm.run_child_process({ "claude", "agents", "--json", "--all" })
+    if not ok then
+        window:toast_notification("Claude agents", stderr, nil, 5000)
+        return
+    end
+
+    local colors = {
+        working = "Yellow",
+        blocked = "Red",
+        done = "Green",
+        failed = "Maroon",
+        stopped = "Grey",
+    }
+    -- Working first, then blocked, then finished; newest first within each
+    local rank = { working = 1, blocked = 2 }
+    local agents = wezterm.json_parse(stdout)
+    table.sort(agents, function(a, b)
+        local rank_a, rank_b = rank[a.state] or 3, rank[b.state] or 3
+        if rank_a ~= rank_b then
+            return rank_a < rank_b
+        end
+        return a.startedAt > b.startedAt
+    end)
+
+    local sessions, choices = {}, {}
+    for _, session in ipairs(agents) do
+        -- Only background sessions have an id and can be attached to
+        if session.id then
+            sessions[session.id] = session
+            table.insert(choices, {
+                id = session.id,
+                label = wezterm.format({
+                    {
+                        Foreground = {
+                            AnsiColor = colors[session.state] or "Grey",
+                        },
+                    },
+                    { Text = string.format("● %-8s ", session.state) },
+                    "ResetAttributes",
+                    { Text = string.format("%-32s ", session.name or "") },
+                    { Attribute = { Intensity = "Half" } },
+                    {
+                        Text = (session.cwd:gsub(wezterm.home_dir, "~", 1)),
+                    },
+                }),
+            })
+        end
+    end
+
+    window:perform_action(
+        act.InputSelector({
+            title = "Claude agents",
+            choices = choices,
+            fuzzy = true,
+            action = wezterm.action_callback(function(win, _, id)
+                if not id then
+                    return -- cancelled
+                end
+                local session = sessions[id]
+                local tab = win:mux_window():spawn_tab({
+                    args = { "claude", "attach", id },
+                    cwd = session.cwd,
+                    domain = { DomainName = "local" },
+                })
+                tab:set_title(session.name or id)
+            end),
+        }),
+        pane
+    )
+end
+
 local function set_controls()
     -- Key bindings
     config.disable_default_key_bindings = true
@@ -261,6 +335,12 @@ local function set_controls()
             key = "v",
             mods = "CTRL|SHIFT",
             action = act.PasteFrom("Clipboard"),
+        },
+        -- Ctrl + Shift + A to attach to a Claude agent in a new tab
+        {
+            key = "A",
+            mods = "CTRL|SHIFT",
+            action = wezterm.action_callback(pick_claude_agent),
         },
         -- Ctrl + Shift + T to open a new tab
         {
@@ -574,7 +654,7 @@ wezterm.on("bell", function(window, pane)
     end
     local tab = pane:tab()
     local message = "Tab "
-        .. tab:tab_id()
+        .. (tab:tab_inactive() + 1)
         .. ": "
         .. (pane:get_foreground_process_name() or "Unknown")
     window:toast_notification("Bell in unfocused pane", message, nil, 5000)
