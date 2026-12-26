@@ -14,6 +14,15 @@ local oil_detail_view = true
 ---@type LazySpec
 return {
 
+  -- Move and resize across Neovim splits and WezTerm panes
+  {
+    "smart-splits-nvim/smart-splits.nvim",
+    -- WezTerm forwards keys only after the backend has announced Neovim
+    lazy = false,
+    dependencies = { "smart-splits-nvim/backend-wezterm" },
+    opts = { mux = { backend = "smart-splits-backend-wezterm" } },
+  },
+
   -- customize dashboard options
   {
     "folke/snacks.nvim",
