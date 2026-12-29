@@ -10,17 +10,30 @@ local default_oil_columns = {
   },
 }
 local oil_detail_view = true
+-- Inner multiplexer first: tmux or zellij may itself be running inside WezTerm
+local MUX_BACKENDS = {
+  { env = "TMUX", repo = "smart-splits-nvim/backend-tmux", module = "smart-splits-backend-tmux" },
+  { env = "ZELLIJ", repo = "smart-splits-nvim/backend-zellij-lua", module = "smart-splits-backend-zellij-lua" },
+  { env = "WEZTERM_PANE", repo = "smart-splits-nvim/backend-wezterm", module = "smart-splits-backend-wezterm" },
+}
+local mux_dependencies, mux_modules = {}, {}
+for _, mux in ipairs(MUX_BACKENDS) do
+  local active = os.getenv(mux.env) ~= nil
+  table.insert(mux_dependencies, { mux.repo, cond = active })
+  -- Naming a backend that is not loaded raises an error, so list only the active ones
+  if active then table.insert(mux_modules, mux.module) end
+end
 
 ---@type LazySpec
 return {
 
-  -- Move and resize across Neovim splits and WezTerm panes
+  -- Move and resize across Neovim splits and multiplexer panes
   {
     "smart-splits-nvim/smart-splits.nvim",
-    -- WezTerm forwards keys only after the backend has announced Neovim
+    -- Multiplexers forward keys only after the backend has announced Neovim
     lazy = false,
-    dependencies = { "smart-splits-nvim/backend-wezterm" },
-    opts = { mux = { backend = "smart-splits-backend-wezterm" } },
+    dependencies = mux_dependencies,
+    opts = { mux = { backend = #mux_modules > 0 and mux_modules or nil } },
   },
 
   -- customize dashboard options
