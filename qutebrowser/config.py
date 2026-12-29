@@ -293,17 +293,12 @@ c.qt.chromium.low_end_device_mode = "always"  # ?
 
 ## Additional environment variables to set
 c.qt.environ = {
-    # Fixes transparent gaps, though makes menus ugly
-    "QT_STYLE_OVERRIDE": "fusion",
-    # FIXME: hack for Qt 6.11
-    "QTWEBENGINE_FORCE_USE_GBM": "0",
+    "QT_QPA_PLATFORMTHEME": "kde",
+    "QT_QUICK_CONTROLS_STYLE": "org.kde.desktop",
 }
 
-# FIXME: hack for Qt 6.11
 c.qt.args = [
-    "ignore-gpu-blocklist",
-    "disable-gpu-memory-buffer-video-frames=false",
-    "enable-features=VaapiIgnoreDriverChecks,VaapiVideoDecoder,AcceleratedVideoDecoder,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoEncoder,Vulkan,DefaultANGLEVulkan,VulkanFromANGLE,FluentOverlayScrollbar,MiddleClickAutoscroll",
+    "style=klassy",
 ]
 
 ## Turn on Qt HighDPI scaling
@@ -335,8 +330,8 @@ c.tabs.title.elide = "middle"
 c.tabs.title.format = "{audio}{current_title}{perc}"
 c.tabs.title.format_pinned = "{audio}"
 
-c.tabs.audio.playing = " "
-c.tabs.audio.muted = "󰝟 "
+c.tabs.title.audio.playing = " "
+c.tabs.title.audio.muted = "󰝟 "
 
 c.tabs.indicator.width = 2
 c.tabs.indicator.padding = {
@@ -459,3 +454,8 @@ config.bind(
     "config-cycle statusbar.position top bottom ;;"
     "config-cycle downloads.position bottom top ",
 )
+
+## Unset theme's context menu colors so Qt stylesheet doesn't override the widget style
+for _group in ("menu", "selected", "disabled"):
+    for _ground in ("bg", "fg"):
+        config.set(f"colors.contextmenu.{_group}.{_ground}", None)
