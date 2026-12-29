@@ -127,6 +127,16 @@
         "hooks": [
           {
             "type": "command",
+            "command": "~/Projects/personal_projects/wlqs/contrib/claude_hook.py",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
             "command": "~/.caveman/bin/caveman-proxy native-hook claude --adapter ~/.caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js --node node",
             "timeout": 30
           }
@@ -134,6 +144,16 @@
       }
     ],
     "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/Projects/personal_projects/wlqs/contrib/claude_hook.py",
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      },
       {
         "hooks": [
           {
@@ -167,6 +187,7 @@
       }
     ]
   },
+  "enableArtifact": false,
   "workflowKeywordTriggerEnabled": false,
   "statusLine": {
     "type": "command",
