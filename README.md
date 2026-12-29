@@ -24,6 +24,7 @@ A place for me to store configs for the software I use. Configs are not recommen
 18. [Alacritty](#alacritty)
 19. [KRunner](#krunner)
 20. [Claude Code](#claude-code)
+21. [fontconfig](#fontconfig)
 
 ## lvim
 
@@ -111,3 +112,7 @@ Enables only a subset of plugins, places input in the middle of the screen and s
 ## Claude Code
 
 Global `CLAUDE.md` (git policy), `settings.json`, vim-style `keybindings.json` and Catppuccin Mocha theme. Hooks and plugins (caveman) are installed by their own tooling and not tracked; Depends on caveman plugin.
+
+## fontconfig
+
+Maps generic font families to JetBrainsMono Nerd Font, with colour emoji preferred over monochrome fallbacks. Symlinked to `~/.config/fontconfig/fonts.conf`.
