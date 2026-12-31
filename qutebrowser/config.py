@@ -289,7 +289,8 @@ c.input.insert_mode.plugins = True
 ##   - always: Always use low-end device mode.
 ##   - auto: Decide automatically (uses low-end mode with < 1 GB available RAM).
 ##   - never: Never use low-end device mode.
-c.qt.chromium.low_end_device_mode = "always"  # ?
+# NOTE: makes everything visibly slow
+# c.qt.chromium.low_end_device_mode = "always"  # ?
 
 ## Additional environment variables to set
 c.qt.environ = {
