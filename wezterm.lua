@@ -120,6 +120,93 @@ local function no_default(name, tab)
     return process_name
 end
 
+-- Blend two "#rrggbb" colors; weight is the share of the first one
+local function mix(first, second, weight)
+    local result = "#"
+    for i = 2, 6, 2 do
+        local a = tonumber(first:sub(i, i + 1), 16)
+        local b = tonumber(second:sub(i, i + 1), 16)
+        local channel = math.floor(a * weight + b * (1 - weight) + 0.5)
+        result = result .. string.format("%02x", channel)
+    end
+    return result
+end
+
+-- Center short names, so their tabs still leave room for a progress bar
+local function padded_name(name, tab)
+    name = no_default(name, tab)
+    local spare = math.max(0, 8 - wezterm.column_width(name))
+    local left = math.floor(spare / 2)
+    return string.rep(" ", left) .. name .. string.rep(" ", spare - left)
+end
+
+-- Progress (OSC 9;4) of the tab: bar color and percentage. Errors win
+local function tab_progress(tab)
+    local color, percent
+    for _, pane in ipairs(tab.panes) do
+        local progress = pane.progress or "None"
+        if type(progress) == "table" and progress.Error then
+            return "#f38ba8", progress.Error
+        elseif progress ~= "None" then
+            color = "#f9e2af"
+            percent = type(progress) == "table" and progress.Percentage or nil
+        end
+    end
+    -- Indeterminate progress has no percentage: fill the whole tab
+    return color, percent or 100
+end
+
+-- Turn the background of a rendered tab, "ears" included, into a progress bar
+local function draw_progress(items, color, percent)
+    local width, first, last = 0, nil, nil
+    for i, item in ipairs(items) do
+        if item.Text then
+            width = width + wezterm.column_width(item.Text)
+            first, last = first or i, i
+        end
+    end
+    local filled = math.floor(width * percent / 100 + 0.5)
+
+    local result, fg, bg, column = {}, nil, nil, 0
+    local function draw(text, is_filled, is_ear)
+        if text == "" then
+            return
+        end
+        -- Tint the unfilled part so the bar stands out in unfocused tabs
+        local cell = is_filled and color or nil
+        if is_ear then
+            -- Ears are triangles: their foreground is the tab's body
+            cell = cell or mix(color, fg.Color, 0.3)
+            table.insert(result, { Foreground = { Color = cell } })
+            table.insert(result, { Background = bg })
+        else
+            cell = cell or mix(color, bg.Color, 0.3)
+            local text_color = is_filled and { Color = "#11111b" } or fg
+            table.insert(result, { Foreground = text_color })
+            table.insert(result, { Background = { Color = cell } })
+        end
+        table.insert(result, { Text = text })
+    end
+
+    for i, item in ipairs(items) do
+        if item.Foreground then
+            fg = item.Foreground
+        elseif item.Background then
+            bg = item.Background
+        elseif item.Text then
+            local head =
+                wezterm.truncate_right(item.Text, math.max(0, filled - column))
+            local is_ear = i == first or i == last
+            draw(head, true, is_ear)
+            draw(item.Text:sub(#head + 1), false, is_ear)
+            column = column + wezterm.column_width(item.Text)
+        else
+            table.insert(result, item)
+        end
+    end
+    return result
+end
+
 -- Apply the tabline
 local function apply_tabline()
     local tabline = wezterm.plugin.require(
@@ -156,7 +243,7 @@ local function apply_tabline()
                     "tab",
                     padding = { left = 0, right = 0 },
                     icons_enabled = false,
-                    fmt = no_default,
+                    fmt = padded_name,
                 },
             },
             tab_inactive = {
@@ -170,7 +257,7 @@ local function apply_tabline()
                     "tab",
                     padding = { left = 0, right = 0 },
                     icons_enabled = false,
-                    fmt = no_default,
+                    fmt = padded_name,
                 },
             },
             tabline_x = { "ram" },
@@ -180,6 +267,18 @@ local function apply_tabline()
     })
 
     tabline.apply_to_config(config)
+
+    -- Tabline has no hook for coloring a whole tab, so wrap its renderer
+    local tabs = require("tabline.tabs")
+    local set_title = tabs.set_title
+    tabs.set_title = function(tab, hover)
+        local items = set_title(tab, hover)
+        local color, percent = tab_progress(tab)
+        if items and color then
+            return draw_progress(items, color, percent)
+        end
+        return items
+    end
 
     -- Tabline overrides some unexpected settings
     if not config.tab_bar_at_bottom then
