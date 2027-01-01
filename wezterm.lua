@@ -140,19 +140,53 @@ local function padded_name(name, tab)
     return string.rep(" ", left) .. name .. string.rep(" ", spare - left)
 end
 
--- Progress (OSC 9;4) of the tab: bar color and percentage. Errors win
+-- Remember what each pane was doing, to spot a run that ends out of focus.
+-- Returns "busy", "error", "done" (until the pane is focused) or "idle"
+local function pane_state(tab, pane)
+    local key = "progress_" .. pane.pane_id
+    local progress = pane.progress or "None"
+    local focused = tab.is_active and pane.is_active
+
+    local state = wezterm.GLOBAL[key] or "idle"
+    if type(progress) == "table" and progress.Error then
+        state = "error"
+    elseif progress ~= "None" then
+        state = "busy"
+    elseif focused or (state ~= "busy" and state ~= "done") then
+        state = "idle"
+    else
+        state = "done"
+    end
+    wezterm.GLOBAL[key] = state
+    return state
+end
+
+-- Progress (OSC 9;4) of the tab: bar color and percentage.
+-- Errors win over running panes, which win over finished ones
 local function tab_progress(tab)
-    local color, percent
+    local color, percent, done, failed
     for _, pane in ipairs(tab.panes) do
-        local progress = pane.progress or "None"
-        if type(progress) == "table" and progress.Error then
-            return "#f38ba8", progress.Error
-        elseif progress ~= "None" then
+        -- Visit every pane, so that none misses a state change
+        local state = pane_state(tab, pane)
+        if state == "error" then
+            failed = failed or pane.progress.Error
+        elseif state == "busy" then
             color = "#f9e2af"
-            percent = type(progress) == "table" and progress.Percentage or nil
+            percent = type(pane.progress) == "table"
+                    and pane.progress.Percentage
+                or nil
+        elseif state == "done" then
+            done = true
         end
     end
-    -- Indeterminate progress has no percentage: fill the whole tab
+
+    if failed then
+        return "#f38ba8", failed
+    end
+    if not color and done then
+        color = "#a6e3a1"
+    end
+    -- Indeterminate and finished progress fill the whole tab
     return color, percent or 100
 end
 
