@@ -3,7 +3,8 @@
     "ANTHROPIC_BASE_URL": "http://127.0.0.1:8787/w/claude",
     "_CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL": "1",
     "ENABLE_TOOL_SEARCH": "true",
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/Projects/dotfiles/claude/mods/shoggoth-logo"
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/Projects/dotfiles/claude/mods/shoggoth-logo",
+    "ConEmuTask": "1"
   },
   "model": "sonnet",
   "hooks": {
@@ -241,12 +242,13 @@
       "autoCompactWindow": 1000000
     }
   },
+  "tui": "fullscreen",
   "theme": "custom:catppuccin-mocha",
   "editorMode": "vim",
   "preferredNotifChannel": "terminal_bell",
   "switchModelsOnFlag": true,
+  "terminalProgressBarEnabled": true,
   "remoteControlAtStartup": false,
   "inputNeededNotifEnabled": false,
-  "agentPushNotifEnabled": false,
-  "tui": "fullscreen"
+  "agentPushNotifEnabled": false
 }
